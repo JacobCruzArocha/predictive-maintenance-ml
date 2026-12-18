@@ -221,3 +221,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local Development files
+.idea/
+.DS_Store
+.venv/
+
+# Downloaded dataset and generated models
+data/*.csv
+models/*.joblib

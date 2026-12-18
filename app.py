@@ -4,6 +4,8 @@ import pandas as pd
 import joblib
 import streamlit as st
 
+from train_model import load_data, prepare_data, build_model
+
 BASE_DIR = Path(__file__).resolve().parent
 MODEL_PATH = BASE_DIR / "models" / "random_forest.joblib"
 
@@ -16,7 +18,17 @@ st.set_page_config(
 
 @st.cache_resource
 def load_model():
-    return joblib.load(MODEL_PATH)
+    if MODEL_PATH.exists():
+        return joblib.load(MODEL_PATH)
+
+    df = load_data()
+
+    X_train, _, y_train, _ = prepare_data(df)
+
+    model = build_model()
+    model.fit(X_train, y_train)
+
+    return model
 
 
 st.title("⚙️ Predictive Maintenance System")
@@ -30,9 +42,6 @@ st.caption(
     "Developed by Jacob Arocha | Python | Random Forest"
 )
 
-if not MODEL_PATH.exists():
-    st.error("Model not found. Run train_model.py first.")
-    st.stop()
 
 model = load_model()
 

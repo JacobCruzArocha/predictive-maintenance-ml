@@ -1,3 +1,6 @@
+from urllib.request import urlopen
+from zipfile import ZipFile
+from io import BytesIO
 from pathlib import Path
 
 import pandas as pd
@@ -31,8 +34,22 @@ TARGET = "Machine failure"
 
 
 def load_data():
-    """Load the dataset."""
-    return pd.read_csv(DATA_PATH)
+    """Load local data or download from UCI."""
+
+    if DATA_PATH.exists():
+        return pd.read_csv(DATA_PATH)
+
+    url = (
+        "https://archive.ics.uci.edu/static/public/"
+        "601/ai4i+2020+predictive+maintenance+dataset.zip"
+    )
+
+    with urlopen(url, timeout=60) as response:
+        archive = BytesIO(response.read())
+
+    with ZipFile(archive) as dataset:
+        with dataset.open("ai4i2020.csv") as csv_file:
+            return pd.read_csv(csv_file)
 
 
 def prepare_data(df):

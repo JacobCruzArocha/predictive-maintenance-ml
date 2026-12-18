@@ -11,6 +11,10 @@ software engineering, and quality assurance.
 This application analyzes industrial equipment sensor measurements to classify operating conditions as normal
 or potential failure.
 
+## Live Application
+
+[Launch Predictive Maintenance System](https://jacob-predictive-maintenance.streamlit.app)
+
 ## Technologies
 
 - Python 3.12.10
